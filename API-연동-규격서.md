@@ -16,14 +16,14 @@
 | 속성명 |  타입  | 필수 | 설명                                                         |
 | ------ | :----: | :--: | ------------------------------------------------------------ |
 | appId | string | ○ | 서버에서 만들어주는 앱ID |
-| kakaoKey | string | ○ | 카카오 앱 Javascript API 키 |
 | encodeKey | string | ○ | 중요 정보 암호화를 위한 키. 암호화는 `AES256` 사용
+| kakaoKey | string | ○ | `암호화` 카카오 앱 Javascript API 키. |
 
 ```json
 {
   "appId": "539aec2356264124b974e5714765b03e",
-  "kakaoKey": "62db42e87cf5c5ff0809dfe81275df73",
-  "encodeKey": "a0e9ef5e3dfa461d888ba38fc1c43bb3"
+  "encodeKey": "a0e9ef5e3dfa461d888ba38fc1c43bb3",
+  "kakaoKey": "62db42e87cf5c5ff0809dfe81275df73"
 }
 ```
 
