@@ -2,7 +2,7 @@
 
 Settings - Editor - File Encodings
 
-무도 `UTF-8`로 선택. `Transparent native-to-ascii conversion` 체크
+모두 `UTF-8`로 선택. `Transparent native-to-ascii conversion` 체크
 
 ![](https://i.imgur.com/o3ednZB.png)
 
