@@ -24,6 +24,16 @@ Settings - Tools - Tasks - Servers
 
 ![](https://i.imgur.com/qbCdKgB.png)
 
+## Newline at end of file
+
+[No Newline at End of File](https://thoughtbot.com/blog/no-newline-at-end-of-file)
+
+Settings - Editor - General
+
+`Ensure every saved file ends with a line break` 체크
+
+![](https://i.imgur.com/oFm278B.png)
+
 ## Lombok
 
 Lombok 플러그인 설처
