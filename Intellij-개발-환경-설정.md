@@ -20,7 +20,7 @@ Settings - Tools - Tasks - Servers
 
 ![](https://i.imgur.com/Kmk5y13.png)
 
-이 후에 GitHub Issue 기반으로 테스트를 생성하여 개발한다. (Shift + Alt + T)
+이 후에 GitHub Issue 기반으로 테스크(및 브랜치)를 생성하여 개발한다. (Shift + Alt + T)
 
 ![](https://i.imgur.com/qbCdKgB.png)
 
