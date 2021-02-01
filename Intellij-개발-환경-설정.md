@@ -59,3 +59,14 @@ Help - Edit Custom VM Options
 ```
 -Dfile.encoding=UTF-8
 ```
+
+## Disable import *
+
+같은 패키지의 클래스들을 특정 갯수 이상 import 하게 되면 `*`로 묶어주는 기능이 있는데 이 기능을 사용하지 않는다.
+
+Settings - Code Style - Java
+
+* `Class count to use import with '*'` 값을 `999`로 설정
+* `Names count to use static import with '*'` 값을 `999`로 설정
+
+![](https://i.imgur.com/lwnmbU8.png)
