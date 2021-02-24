@@ -4,7 +4,7 @@
 
 ### URL
 
-`POST` /api/v1/contest/{id}/start
+`POST` /api/v1/contest/{id}/state/start
 
 ### Request
 
