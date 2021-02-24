@@ -8,6 +8,10 @@
 
 ## Request
 
+| 헤더명        |  타입  | 설명                                         |
+| ------------- | :----: | -------------------------------------------- |
+| Authorization | string | [카카오 로그인 API](https://github.com/antop-dev/billiards-love/wiki/%5BAPI%5D-%EC%B9%B4%EC%B9%B4%EC%98%A4-%EB%A1%9C%EA%B7%B8%EC%9D%B8) 응답으로 받은 JWT 토큰값 |
+
 | 속성명   |  타입  | 필수 | 설명                   |
 | -------- | :----: | :--: | ---------------------- |
 | nickname | string |  ○   | `AES256` `Base64` 별명 |
