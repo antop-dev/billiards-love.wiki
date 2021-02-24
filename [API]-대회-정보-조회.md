@@ -45,7 +45,7 @@
     "time": "235959"
   },
   "state": {
-    "code": 2,
+    "code": 0,
     "name": "진행중"
   },
   "maxParticipants": 128,
