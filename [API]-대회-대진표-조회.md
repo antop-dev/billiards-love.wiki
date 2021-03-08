@@ -23,15 +23,12 @@
 | 속성명           |  타입   | 필수 | 설명          |
 | ---------------- | :-----: | :--: | ------------- |
 | id               | number  |  o   | 매칭 아이디   |
-| opposite         | object  |  o   | 상대 참가자   |
-| opposite.no      | number  |  o   | 참가자 번호   |
-| opposite.id      | string  |  o   | 참가자 아이디 |
-| opposite.name    | string  |  o   | 참가자명      |
-| outcome          | object  |  o   | 결과          |
-| outcome.win      | number  |  o   | 승리 수       |
-| outcome.lose     | number  |  o   | 패배 수       |
-| outcome.withdraw | number  |  o   | 기권 수       |
-| confirm          | boolean |  o   | 확정 여부     |
+| opponent         | object  |  o   | 상대 참가자   |
+| opponent.id      | string  |  o   | 상대 참가자 아이디 |
+| opponent.no      | number  |  o   | 상대 참가자 번호   |
+| opponent.nickname    | string  |  o   | 상대 참가자명 (별명)      |
+| result           | array  |  o   | 결과          |
+| confirmed | boolean |  o   | 확정 여부     |
 
 `200` 정상 응답
 
@@ -39,16 +36,16 @@
 [
   {
     "id": 3823,
-    "opposite": {
+    "opponent": {
       "no": 2,
       "id": 312,
-      "name": "홍길동"
+      "nickname": "홍길동"
     },
-    "outcome": {
-      "win": 2,
-      "lose": 1,
-      "withdraw": 0
-    },
+    "result": [
+      "WIN",
+      "LOSE",
+      "LOSE"
+    ],
     "confirm": true
   },
   {
@@ -56,13 +53,13 @@
     "opposite": {
       "no": 3,
       "id": 312,
-      "name": "배트맨"
+      "nickname": "배트맨"
     },
-    "outcome": {
-      "win": 0,
-      "lose": 3,
-      "withdraw": 0
-    },
+    "outcome": [
+      "NONE",
+      "NONE",
+      "NONE"
+    ],
     "confirm": false
   }
 ]
