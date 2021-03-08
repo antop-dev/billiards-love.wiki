@@ -27,8 +27,8 @@
 | opponent.id      | string  |  o   | 상대 참가자 아이디 |
 | opponent.no      | number  |  o   | 상대 참가자 번호   |
 | opponent.nickname    | string  |  o   | 상대 참가자명 (별명)      |
-| result           | array  |  o   | 결과          |
-| confirmed | boolean |  o   | 확정 여부     |
+| result           | array  |  o   | 경기 결과<br>          |
+| confirmed | boolean |  o   | 확정 여부<br>관리자가 경기 경과를 확정 했는지 여부.<br>이 값이 `true`이면 결과 수정 불가.     |
 
 `200` 정상 응답
 
