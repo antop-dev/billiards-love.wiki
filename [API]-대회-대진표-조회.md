@@ -2,6 +2,19 @@
 
 `참가자 번호`로 오름차순 정렬한다.
 
+#### 경기 결과<sup>`result`</sup>에 대한 설명
+
+정상적인 경기 결과
+
+* `NONE`: 결과가 입력되지 않음 (기본값)
+* `WIN`: 승리
+* `LOSE`: 패배
+
+두 참가자의 분쟁에 의해서 경기가 진행이 되지 않았을 경우
+
+* `ABSTENTION`: 참가자가 경기를 포기
+* `HOLD`: 참가자가 경기를 할 의사가 있음
+
 ### URL
 
 `GET` /api/v1/contest/{id}/matches
@@ -27,7 +40,7 @@
 | opponent.id      | string  |  o   | 상대 참가자 아이디 |
 | opponent.no      | number  |  o   | 상대 참가자 번호   |
 | opponent.nickname    | string  |  o   | 상대 참가자명 (별명)      |
-| result           | array  |  o   | 경기 결과<br>          |
+| result           | array  |  o   | 경기 결과         |
 | confirmed | boolean |  o   | 확정 여부<br>관리자가 경기 경과를 확정 했는지 여부.<br>이 값이 `true`이면 결과 수정 불가.     |
 
 `200` 정상 응답
