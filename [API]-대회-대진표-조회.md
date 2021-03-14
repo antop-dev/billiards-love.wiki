@@ -37,7 +37,7 @@
 | ---------------- | :-----: | :--: | ------------- |
 | id               | number  |  o   | 매칭 아이디   |
 | opponent         | object  |  o   | 상대 참가자   |
-| opponent.id      | string  |  o   | 상대 참가자 아이디 |
+| opponent.id      | number  |  o   | 상대 참가자 아이디 |
 | opponent.no      | number  |  o   | 상대 참가자 번호   |
 | opponent.nickname    | string  |  o   | 상대 참가자명 (별명)      |
 | result           | array  |  o   | 경기 결과         |
