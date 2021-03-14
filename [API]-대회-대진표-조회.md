@@ -59,7 +59,7 @@
       "LOSE",
       "LOSE"
     ],
-    "confirm": true
+    "confirmed": true
   },
   {
     "id": 3824,
@@ -73,7 +73,7 @@
       "NONE",
       "NONE"
     ],
-    "confirm": false
+    "confirmed": false
   }
 ]
 ```
