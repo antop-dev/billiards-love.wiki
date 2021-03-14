@@ -11,7 +11,7 @@
 
 ### URL
 
-`POST` /api/v1/match/{id}
+`GET` /api/v1/match/{id}
 
 
 ### Request
