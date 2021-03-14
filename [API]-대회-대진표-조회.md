@@ -63,12 +63,12 @@
   },
   {
     "id": 3824,
-    "opposite": {
+    "opponent": {
       "no": 3,
       "id": 312,
       "nickname": "배트맨"
     },
-    "outcome": [
+    "result": [
       "NONE",
       "NONE",
       "NONE"
