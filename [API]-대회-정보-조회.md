@@ -19,10 +19,10 @@
 | description     | string  |  o   | 대회 설명                                   |
 | start           | object  |  x   | 시작 일시                                   |
 | start.date      | string  |  o   | 시작 날짜 (`yyyyMMdd`)                      |
-| start.time      | string  |  x   | 시작 시간 (`yyyyMMdd`)                      |
+| start.time      | string  |  x   | 시작 시간 (`HHmmss`)                      |
 | end             | object  |  x   | 종료일시                                    |
 | end.date        | string  |  o   | 종료 날짜 (`yyyyMMdd`)                      |
-| end.time        | string  |  x   | 종료 시간 (`yyyyMMdd`)                      |
+| end.time        | string  |  x   | 종료 시간 (`HHmmss`)                      |
 | state           | object  |  o   | 진행 상태                                   |
 | state.code      | string  |  o   | 상태 코드                                   |
 | state.name      | string  |  o   | 상태명                                      |
