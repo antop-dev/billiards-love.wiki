@@ -35,8 +35,8 @@
 | state           | object  |  o   | 진행 상태                                   |
 | state.code      | string  |  o   | 상태 코드                                   |
 | state.name      | string  |  o   | 상태명                                      |
-| maxParticipants | number  |  x   | 최대 참가자 (n명)                           |
-| participation   | boolean |  o   | 참가 여부 (내가 이 대회에 참가 했는지 여부) |
+| maxJoiner       | number  |  x   | 최대 참가자 (n명)                           |
+| joined          | boolean |  o   | 참가 여부 (내가 이 대회에 참가 했는지 여부) |
 
 `200` 정상 응답
 
@@ -58,8 +58,8 @@
       "code": 2,
       "name": "진행중"
     },
-    "maxParticipants": 128,
-    "participation": true
+    "maxJoiner": 128,
+    "joined": true
   }
 ]
 ```
