@@ -3,7 +3,7 @@
 
 ### URL
 
-`POST` /api/v1/contest/{id}/cancelParticipation
+`DELETE` /api/v1/contest/{id}/join
 
 
 ### Request
