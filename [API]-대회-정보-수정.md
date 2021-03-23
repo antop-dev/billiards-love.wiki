@@ -24,7 +24,7 @@
 | end             | object |  x   | 대회 종료 일시            |
 | end.date        |  date  |  x   | 대회 종료 일자 `yyyyMMdd` |
 | end.time        |  time  |  x   | 대회 종료 시간 `HHmmss`   |
-| maxParticipants | number |  x   | 최대 참가 인원            |
+| maxJoiner      | number |  x   | 최대 참가 인원            |
 
 ```json
 {
@@ -38,7 +38,7 @@
     "date": "20211231",
     "time": "235959"
   },
-  "maxParticipants": 64
+  "maxJoiner": 64
 }
 ```
 
@@ -61,7 +61,7 @@
 | state           | object |  o   | 진행 상태                 |
 | state.code      | string |  o   | 상태 코드                 |
 | state.name      | string |  o   | 상태명                    |
-| maxParticipants | number |  x   | 최대 참가 인원            |
+| maxJoiner      | number |  x   | 최대 참가 인원            |
 
 ```json
 {
@@ -80,7 +80,7 @@
     "code": 2,
     "name": "준비중"
   },
-  "maxParticipants": 32
+  "maxJoiner": 32
 }
 ```
 
