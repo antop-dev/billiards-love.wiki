@@ -3,7 +3,7 @@
 
 ### URL
 
-`POST` /api/v1/contest/{id}/participate
+`POST` /api/v1/contest/{id}/join
 
 
 ### Request
