@@ -21,10 +21,10 @@
 | 속성명               |  타입  | 필수 | 설명                   |
 | -------------------- | :----: | :--: | ---------------------- |
 | rank                 | number |  o   | 순위                   |
-| joiner          | object |  o   | 참가자                 |
-| joiner.id       | number |  o   | 참가자 아이디          |
-| joiner.name     | string |  o   | 참가자명               |
-| joiner.handicap | number |  o   | 참가자 핸디캡          |
+| player          | object |  o   | 참가자                 |
+| player.id       | number |  o   | 참가자 아이디          |
+| player.name     | string |  o   | 참가자명               |
+| player.handicap | number |  o   | 참가자 핸디캡          |
 | progress             | number |  o   | 진행률 (%)             |
 | score                | number |      | 점수                   |
 
