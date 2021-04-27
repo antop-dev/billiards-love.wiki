@@ -124,11 +124,6 @@
 ```json
 {
   "id": 13,
-  "me": {
-    "id": 123,
-    "no": 1,
-    "nickname": "안탑"
-  },
   "opponent": {
     "id": 124,
     "no": 3,
