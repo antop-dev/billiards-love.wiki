@@ -98,6 +98,12 @@
 | state.name      | string  |  o   | 상태명                                      |
 | maxJoiner       | number  |  x   | 최대 참가자 (n명)                           |
 | joined          | boolean |  o   | 참가 여부 (내가 이 대회에 참가 했는지 여부) |
+| player          | object | x     | 참가자 정보                                |
+| player.id       | number | o | 참가자 아이디 |
+| player.number   | number | o | 참가자 번호 |
+| player.handicap   | number | o | 참가자 핸디캡 |
+| player.nickname   | string | o | 참가자 별명 |
+
 
 `200` 정상 응답
 
@@ -119,7 +125,13 @@
     "name": "진행중"
   },
   "maxJoiner": 128,
-  "joined": true
+  "joined": true,
+  "player": {
+    "id": 3,
+    "number": 10,
+    "handicap": 22,
+    "nickname": "올인"
+  }
 }
 ```
 
