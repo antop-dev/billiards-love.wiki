@@ -20,37 +20,54 @@
 
 | 속성명               |  타입  | 필수 | 설명                   |
 | -------------------- | :----: | :--: | ---------------------- |
-| rank                 | number |  o   | 순위                   |
-| player          | object |  o   | 참가자                 |
-| player.id       | number |  o   | 참가자 아이디          |
-| player.name     | string |  o   | 참가자명               |
-| player.handicap | number |  o   | 참가자 핸디캡          |
-| progress             | number |  o   | 진행률 (%)             |
-| score                | number |      | 점수                   |
+| id                 | number |  o   | 선수 아이디        |
+| number            | number |  x   | 선수 번호                 |
+| handicap       | number |  o   | 선수 핸디캡          |
+| nickname     | string |  o   | 선수명               |
+| rank | number |  x   | 랭킹          |
+| score                | number |  x    | 점수                   |
 
 `200` 정상 응답
 
 ```json
 [
   {
+    "id": 1,
+    "number": 1,
+    "handicap": 22,
+    "nickname": "안탑",
     "rank": 1,
-    "participant": {
-      "id": 321,
-      "name": "동네호구",
-      "handicap": 22
-    },
-    "progress": 52,
-    "score": 190
+    "score": 150
   },
   {
+    "id": 2,
+    "number": 2,
+    "handicap": 24,
+    "nickname": "띠용",
     "rank": 2,
-    "participant": {
-      "id": 334,
-      "name": "안탑",
-      "handicap": 21
-    },
-    "progress": 80,
-    "score": 185
+    "score": 40
+  },
+  {
+    "id": 3,
+    "number": 3,
+    "handicap": 26,
+    "nickname": "잼미니",
+    "rank": 3,
+    "score": 10
+  },
+  {
+    "id": 4,
+    "number": 4,
+    "handicap": 28,
+    "nickname": "인디",
+    "score": 20
+  },
+  {
+    "id": 5,
+    "number": 5,
+    "handicap": 30,
+    "nickname": "춘향이",
+    "score": 30
   }
 ]
 ```
