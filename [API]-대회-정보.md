@@ -28,40 +28,56 @@
 | id              | number  |  o   | 대회 아이디                                 |
 | name            | string  |  o   | 대회명                                      |
 | description     | string  |  o   | 대회 설명                                   |
-| start           | object  |  x   | 시작 일시                                   |
-| start.date      | string  |  o   | 시작 날짜 (`yyyyMMdd`)                      |
-| start.time      | string  |  x   | 시작 시간 (`yyyyMMdd`)                      |
-| end             | object  |  x   | 종료일시                                    |
-| end.date        | string  |  o   | 종료 날짜 (`yyyyMMdd`)                      |
-| end.time        | string  |  x   | 종료 시간 (`yyyyMMdd`)                      |
-| state           | object  |  o   | 진행 상태                                   |
-| state.code      | string  |  o   | 상태 코드                                   |
-| state.name      | string  |  o   | 상태명                                      |
+| startDate      | string  |  o   | 시작 날짜 (`yyyy-MM-dd`)                      |
+| startTime      | string  |  x   | 시작 시간 (`HH:mm:ss`)                      |
+| endDate        | string  |  o   | 종료 날짜 (`yyyy-MM-dd`)                      |
+| endTime        | string  |  x   | 종료 시간 (`HH:mm:ss`)                      |
+| stateCode      | string  |  o   | 상태 코드                                   |
+| stateName      | string  |  o   | 상태명                                      |
 | maxJoiner       | number  |  x   | 최대 참가자 (n명)                           |
-| joined          | boolean |  o   | 참가 여부 (내가 이 대회에 참가 했는지 여부) |
+| player          | object |  x   | 내 선수 정보 (내가 이 대회에 참여하지 않았다면 null) |
+| player.id       | number |  o   | 선수 아이디 |
+| player.no       | number |  x   | 선수 번호 (참가 번호) |
+| player.nickname | string |  o   | 선수 닉네임 |
+| player.handicap | number |  o   | 참가 핸디캡 |
+| player.rank | number |  x   | 순위 |
+| player.score | number |  x   | 점수 |
 
 `200` 정상 응답
 
 ```json
 [
   {
-    "id": 23,
-    "name": "2011 리그전",
-    "description": "리그전 대회 설명",
-    "start": {
-      "date": "20210101",
-      "time": "000000"
-    },
-    "end": {
-      "date": "20211231",
-      "time": "235959"
-    },
-    "state": {
-      "code": 2,
-      "name": "진행중"
-    },
+    "id": 1,
+    "title": "2021 리그전",
+    "description": "2021.01.01~",
+    "startDate": "2021-01-01",
+    "startTime": "00:00:00",
+    "endDate": "2021-12-30",
+    "endTime": "23:59:59",
+    "maxJoiner": 32,
+    "stateCode": "0",
+    "stateName": "PROCEEDING",
+    "player": {
+      "id": 2,
+      "number": 2,
+      "handicap": 24,
+      "nickname": "띠용",
+      "rank": 2,
+      "score": 40
+    }
+  },
+  {
+    "id": 2,
+    "title": "2022 리그전",
+    "description": "2021.05.01~",
+    "startDate": "2021-01-01",
+    "startTime": "00:00:00",
+    "endDate": "2022-12-30",
+    "endTime": "23:59:59",
     "maxJoiner": 128,
-    "joined": true
+    "stateCode": "1",
+    "stateName": "ACCEPTING"
   }
 ]
 ```
@@ -87,50 +103,43 @@
 | id              | number  |  o   | 대회 아이디                                 |
 | name            | string  |  o   | 대회명                                      |
 | description     | string  |  o   | 대회 설명                                   |
-| start           | object  |  x   | 시작 일시                                   |
-| start.date      | string  |  o   | 시작 날짜 (`yyyyMMdd`)                      |
-| start.time      | string  |  x   | 시작 시간 (`HHmmss`)                      |
-| end             | object  |  x   | 종료일시                                    |
-| end.date        | string  |  o   | 종료 날짜 (`yyyyMMdd`)                      |
-| end.time        | string  |  x   | 종료 시간 (`HHmmss`)                      |
-| state           | object  |  o   | 진행 상태                                   |
-| state.code      | string  |  o   | 상태 코드                                   |
-| state.name      | string  |  o   | 상태명                                      |
+| startDate      | string  |  o   | 시작 날짜 (`yyyy-MM-dd`)                      |
+| startTime      | string  |  x   | 시작 시간 (`HH:mm:ss`)                      |
+| endDate        | string  |  o   | 종료 날짜 (`yyyy-MM-dd`)                      |
+| endTime        | string  |  x   | 종료 시간 (`HH:mm:ss`)                      |
+| stateCode      | string  |  o   | 상태 코드                                   |
+| stateName      | string  |  o   | 상태명                                      |
 | maxJoiner       | number  |  x   | 최대 참가자 (n명)                           |
-| joined          | boolean |  o   | 참가 여부 (내가 이 대회에 참가 했는지 여부) |
-| player          | object | x     | 참가자 정보                                |
-| player.id       | number | o | 참가자 아이디 |
-| player.number   | number | o | 참가자 번호 |
-| player.handicap   | number | o | 참가자 핸디캡 |
-| player.nickname   | string | o | 참가자 별명 |
+| player          | object |  x   | 내 선수 정보 (내가 이 대회에 참여하지 않았다면 null) |
+| player.id       | number |  o   | 선수 아이디 |
+| player.no       | number |  x   | 선수 번호 (참가 번호) |
+| player.nickname | string |  o   | 선수 닉네임 |
+| player.handicap | number |  o   | 참가 핸디캡 |
+| player.rank | number |  x   | 순위 |
+| player.score | number |  x   | 점수 |
 
 
 `200` 정상 응답
 
 ```json
 {
-  "id": 23,
-  "name": "2011 리그전",
-  "description": "리그전 대회 설명",
-  "start": {
-    "date": "20210101",
-    "time": "000000"
-  },
-  "end": {
-    "date": "20211231",
-    "time": "235959"
-  },
-  "state": {
-    "code": 0,
-    "name": "진행중"
-  },
-  "maxJoiner": 128,
-  "joined": true,
+  "id": 1,
+  "title": "2021 리그전",
+  "description": "2021.01.01~",
+  "startDate": "2021-01-01",
+  "startTime": "00:00:00",
+  "endDate": "2021-12-30",
+  "endTime": "23:59:59",
+  "maxJoiner": 32,
+  "stateCode": "0",
+  "stateName": "PROCEEDING",
   "player": {
-    "id": 3,
-    "number": 10,
-    "handicap": 22,
-    "nickname": "올인"
+    "id": 2,
+    "number": 2,
+    "handicap": 24,
+    "nickname": "띠용",
+    "rank": 2,
+    "score": 40
   }
 }
 ```
@@ -157,31 +166,23 @@
 | --------------- | :----: | :--: | ------------------------- |
 | name            | string |  o   | 대회명                    |
 | description     | string |  x   | 대회 설명                 |
-| start           | object |  x   | 대회 시작 일시            |
-| start.date      |  date  |  x   | 대회 시작 일자 `yyyyMMdd` |
-| start.time      |  time  |  x   | 대회 시작 시간 `HHmmss`   |
-| end             | object |  x   | 대회 종료 일시            |
-| end.date        |  date  |  x   | 대회 종료 일자 `yyyyMMdd` |
-| end.time        |  time  |  x   | 대회 종료 시간 `HHmmss`   |
-| maxParticipants | number |  x   | 최대 참가 인원            |
+| startDate      |  date  |  x   | 대회 시작 일자 `yyyy-MM-dd` |
+| startTime      |  time  |  x   | 대회 시작 시간 `HH:mm:ss`   |
+| endDate        |  date  |  x   | 대회 종료 일자 `yyyy-MM-dd` |
+| endTime        |  time  |  x   | 대회 종료 시간 `HH:mm:ss`   |
+| maxJoiner | number |  x   | 최대 참가 인원            |
 
 ```json
 {
-  "name": "2011 리그전",
+  "title": "2021 리그전",
   "description": "리그전 대회 설명",
-  "start": {
-    "date": "20210101",
-    "time": "000000"
-  },
-  "end": {
-    "date": "20211231",
-    "time": "235959"
-  },
-  "maxParticipants": 32
+  "startDate": "2021-01-01",
+  "startTime": "00:00:00",
+  "endDate": "2021-12-31",
+  "endTime": "23:59:59",
+  "maxJoiner": 32
 }
 ```
-
-
 
 ### Response
 
@@ -196,35 +197,26 @@
 | id              | number |  o   | 대회 아이디               |
 | name            | string |  o   | 대회명                    |
 | description     | string |  x   | 대회 설명                 |
-| start           | object |  x   | 대회 시작 일시            |
-| start.date      |  date  |  x   | 대회 시작 일자 `yyyyMMdd` |
-| start.time      |  time  |  x   | 대회 시작 시간 `HHmmss`   |
-| end             | object |  x   | 대회 종료 일시            |
-| end.date        |  date  |  x   | 대회 종료 일자 `yyyyMMdd` |
-| end.time        |  time  |  x   | 대회 종료 시간 `HHmmss`   |
-| state           | object |  o   | 진행 상태                 |
-| state.code      | string |  o   | 상태 코드                 |
-| state.name      | string |  o   | 상태명                    |
-| maxParticipants | number |  x   | 최대 참가 인원            |
+| startDate      |  date  |  x   | 대회 시작 일자 `yyyy-MM-dd` |
+| startTime      |  time  |  x   | 대회 시작 시간 `HH:mm:ss`   |
+| end.date        |  date  |  x   | 대회 종료 일자 `yyyy-MM-dd` |
+| end.time        |  time  |  x   | 대회 종료 시간 `HH:mm:ss`   |
+| stateCode      | string |  o   | 상태 코드                 |
+| stateName      | string |  o   | 상태명                    |
+| maxJoiner | number |  x   | 최대 참가 인원            |
 
 ```json
 {
-  "id": 1152,
-  "name": "2011 리그전",
+  "id": 7,
+  "title": "2021 리그전",
   "description": "리그전 대회 설명",
-  "start": {
-    "date": "20210101",
-    "time": "000000"
-  },
-  "end": {
-    "date": "20211231",
-    "time": "235959"
-  },
-  "state": {
-    "code": 2,
-    "name": "준비중"
-  },
-  "maxParticipants": 32
+  "startDate": "2021-01-01",
+  "startTime": "00:00:00",
+  "endDate": "2021-12-31",
+  "endTime": "23:59:59",
+  "maxJoiner": 32,
+  "stateCode": "2",
+  "stateName": "PREPARING"
 }
 ```
 
@@ -259,30 +251,23 @@
 | --------------- | :----: | :--: | ------------------------- |
 | name            | string |  o   | 대회명                    |
 | description     | string |  x   | 대회 설명                 |
-| start           | object |  x   | 대회 시작 일시            |
-| start.date      |  date  |  x   | 대회 시작 일자 `yyyyMMdd` |
-| start.time      |  time  |  x   | 대회 시작 시간 `HHmmss`   |
-| end             | object |  x   | 대회 종료 일시            |
-| end.date        |  date  |  x   | 대회 종료 일자 `yyyyMMdd` |
-| end.time        |  time  |  x   | 대회 종료 시간 `HHmmss`   |
+| startDate      |  date  |  x   | 대회 시작 일자 `yyyy-MM-dd` |
+| startTime      |  time  |  x   | 대회 시작 시간 `HH:mm:ss`   |
+| endDate        |  date  |  x   | 대회 종료 일자 `yyyy-MM-dd` |
+| endTime        |  time  |  x   | 대회 종료 시간 `HH:mm:ss`   |
 | maxJoiner      | number |  x   | 최대 참가 인원            |
 
 ```json
 {
-  "name": "2011 리그전",
-  "description": "리그전 대회 설명",
-  "start": {
-    "date": "20210101",
-    "time": "000000"
-  },
-  "end": {
-    "date": "20211231",
-    "time": "235959"
-  },
+  "title": "2021 리그전 수정",
+  "description": "리그전 대회 수정",
+  "startDate": "2021-01-01",
+  "startTime": "00:00:00",
+  "endDate": "2021-12-31",
+  "endTime": "23:59:59",
   "maxJoiner": 64
 }
 ```
-
 
 ### Response
 
@@ -293,36 +278,28 @@
 | id              | number |  o   | 대회 아이디               |
 | name            | string |  o   | 대회명                    |
 | description     | string |  x   | 대회 설명                 |
-| start           | object |  x   | 대회 시작 일시            |
-| start.date      |  date  |  x   | 대회 시작 일자 `yyyyMMdd` |
-| start.time      |  time  |  x   | 대회 시작 시간 `HHmmss`   |
-| end             | object |  x   | 대회 종료 일시            |
-| end.date        |  date  |  x   | 대회 종료 일자 `yyyyMMdd` |
-| end.time        |  time  |  x   | 대회 종료 시간 `HHmmss`   |
-| state           | object |  o   | 진행 상태                 |
-| state.code      | string |  o   | 상태 코드                 |
-| state.name      | string |  o   | 상태명                    |
+| startDate      |  date  |  x   | 대회 시작 일자 `yyyy-MM-dd` |
+| startTime      |  time  |  x   | 대회 시작 시간 `HH:mm:ss`   |
+| endDate        |  date  |  x   | 대회 종료 일자 `yyyy-MM-dd` |
+| endTime        |  time  |  x   | 대회 종료 시간 `HH:mm:ss`   |
+| stateCode      | string |  o   | 상태 코드                 |
+| stateName      | string |  o   | 상태명                    |
 | maxJoiner      | number |  x   | 최대 참가 인원            |
 
 ```json
 {
-  "id": 1152,
-  "name": "2011 리그전",
-  "description": "리그전 대회 설명",
-  "start": {
-    "date": "20210101",
-    "time": "000000"
-  },
-  "end": {
-    "date": "20211231",
-    "time": "235959"
-  },
-  "state": {
-    "code": 2,
-    "name": "준비중"
-  },
-  "maxJoiner": 32
+  "id": 5,
+  "title": "2021 리그전 수정",
+  "description": "리그전 대회 수정",
+  "startDate": "2021-01-01",
+  "startTime": "00:00:00",
+  "endDate": "2021-12-31",
+  "endTime": "23:59:59",
+  "maxJoiner": 64,
+  "stateCode": "3",
+  "stateName": "STOPPED"
 }
+
 ```
 
 `403` **관리자 권한이 없는 사용자**가 요청한 경우
